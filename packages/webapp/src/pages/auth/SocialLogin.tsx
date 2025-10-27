@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 
 import { getDeviceId, useRouter } from '@/utils'
 
-import IconApple from '@/assets/apple.svg?react'
 import IconGoogle from '@/assets/google.svg?react'
 import { Button, Divider } from '@/components'
 
@@ -26,15 +25,10 @@ const SocialLogin: FC<SocialLoginProps> = () => {
 
   return (
     <>
-      <div className="flex items-center gap-4">
+      <div>
         <Button variant="outline" className="block w-full" onClick={() => handleConnect('google')}>
           <IconGoogle className="h-4 w-4" />
           <span>Google</span>
-        </Button>
-
-        <Button variant="outline" className="block w-full" onClick={() => handleConnect('apple')}>
-          <IconApple className="-mt-0.5 h-4 w-4" />
-          <span>Apple</span>
         </Button>
       </div>
 

@@ -24,6 +24,9 @@ if (!IS_PROD) {
   loadErrorMessages()
 }
 
+console.log('GRAPHQL_API_URL', GRAPHQL_API_URL)
+console.log('IS_PROD', IS_PROD)
+
 const httpLink = new HttpLink({
   uri: GRAPHQL_API_URL,
   credentials: 'include'

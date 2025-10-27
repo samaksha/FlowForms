@@ -29,7 +29,7 @@ let LRU_CACHE: LRU
 export function getLRU(): LRU {
   if (!LRU_CACHE) {
     LRU_CACHE = new LRU({
-      bucket: 'HEYFORM_DATA',
+      bucket: 'FLOWFORM_DATA',
       store: {
         getItem: store2.get.bind(store2),
         setItem: store2.set.bind(store2),

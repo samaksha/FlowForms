@@ -10,9 +10,9 @@ const commonOptions = {
   secure: NODE_ENV === 'production'
 }
 
-export const COOKIE_SESSION_NAME = 'HEYFORM_SESSION'
-export const COOKIE_LOGIN_IN_NAME = 'HEYFORM_LOGGED_IN'
-export const COOKIE_DEVICE_ID_NAME = 'HEYFORM_DEVICE_ID'
+export const COOKIE_SESSION_NAME = 'FLOWFORM_SESSION'
+export const COOKIE_LOGIN_IN_NAME = 'FLOWFORM_LOGGED_IN'
+export const COOKIE_DEVICE_ID_NAME = 'FLOWFORM_DEVICE_ID'
 
 export function CookieOptionsFactory(options?: CookieOptions): CookieOptions {
   return {

@@ -1,12 +1,15 @@
 import { ValidationPipe } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
+import { getModelToken } from '@nestjs/mongoose'
 import { NestExpressApplication } from '@nestjs/platform-express'
 import * as cookieParser from 'cookie-parser'
 import * as rateLimit from 'express-rate-limit'
 import * as helmet from 'helmet'
+import { Model } from 'mongoose'
 import { join } from 'path'
 import * as serveStatic from 'serve-static'
 
+import { UserModel } from './model/user.model'
 import { APP_LISTEN_HOSTNAME, APP_LISTEN_PORT, STATIC_DIR, VIEW_DIR } from '@environments'
 import { helper, ms } from '@heyform-inc/utils'
 import { Logger, hbs } from '@utils'
@@ -91,6 +94,17 @@ async function bootstrap() {
       referrerPolicy: false
     })
   )
+
+  // Optional: quick Mongo connectivity test. Run only when explicitly enabled.
+  if (process.env.MONGO_TEST_INSERT === '1') {
+    try {
+      const userModel = app.get<Model<UserModel>>(getModelToken(UserModel.name))
+      const created = await userModel.create({ name: `MongoTest ${Date.now()}` })
+      Logger.info(`Mongo test insert succeeded _id=${created._id}`, 'MongoTest')
+    } catch (err) {
+      Logger.error(`Mongo test insert failed: ${err?.message ?? err}`)
+    }
+  }
 
   await app.listen(APP_LISTEN_PORT, APP_LISTEN_HOSTNAME, () => {
     Logger.info(

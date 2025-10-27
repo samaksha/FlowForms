@@ -19,7 +19,7 @@ declare global {
     plausible: any
     DEVICE_INFO: any
     TrackdeskObject: any
-    heyform: {
+    flowform: {
       form: any
       query: any
       locale: any
@@ -43,6 +43,7 @@ declare global {
       templatesURL?: string
       helpCenterURL?: string
     }
+    heyform: Window['flowform']
     __APOLLO_DEVTOOLS_GLOBAL_HOOK__: boolean
   }
 }

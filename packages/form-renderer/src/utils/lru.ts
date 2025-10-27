@@ -55,7 +55,7 @@ export class LRU {
   private cache!: LRUCache
 
   constructor(options: LRUOptions) {
-    this.bucket = options.bucket || 'HEYFORM_BUCKET'
+    this.bucket = options.bucket || 'FLOWFORM_BUCKET'
     this.capacity = options.capacity || 10
     this.expires = options.expires || hs('7d')!
     this.store = options.store || new LRUMemoryStore()

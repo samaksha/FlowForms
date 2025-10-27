@@ -7,6 +7,8 @@ import { analyzer } from 'vite-bundle-analyzer'
 
 export default ({ mode }: ConfigEnv) => {
   const env = loadEnv(mode, process.cwd())
+  console.log('env.Name', env.NAME, env , mode)
+
   const plugins = [
     react(),
     svgr(),
@@ -83,6 +85,11 @@ export default ({ mode }: ConfigEnv) => {
           },
           
           configure: (proxy: any) => {
+            proxy.on('proxyReq', function(_proxyReq: any, req: any, _res: any, options: any) {
+              const rawTarget = options?.target
+              const target = (typeof rawTarget === 'string' ? rawTarget : rawTarget?.href) || env.VITE_PROXY_TARGET
+              console.log('[Vite Proxy] ->', req.method, req.originalUrl || req.url, '=>', `${target}${req.url}`)
+            })
             proxy.on('proxyRes', function(proxyRes: any) {
               const removeSecure = (str: string) => str.replace(/; Secure|; SameSite=[^;]/gi, '')
               const set = proxyRes.headers['set-cookie']
@@ -92,13 +99,33 @@ export default ({ mode }: ConfigEnv) => {
                   ? set.map(removeSecure)
                   : removeSecure(set)
               }
+
+              const location = proxyRes.headers?.location
+              console.log('[Vite Proxy] <-', proxyRes.statusCode, location ? `location=${location}` : '')
+            })
+            proxy.on('error', function(err: any, req: any) {
+              console.error('[Vite Proxy] error', req?.method, req?.url, err?.message || err)
             })
           }
         },
         '/api': {
           target: env.VITE_PROXY_TARGET,
           secure: false,
-          changeOrigin: true
+          changeOrigin: true,
+          configure: (proxy: any) => {
+            proxy.on('proxyReq', function(_proxyReq: any, req: any, _res: any, options: any) {
+              const rawTarget = options?.target
+              const target = (typeof rawTarget === 'string' ? rawTarget : rawTarget?.href) || env.VITE_PROXY_TARGET
+              console.log('[Vite Proxy] ->', req.method, req.originalUrl || req.url, '=>', `${target}${req.url}`)
+            })
+            proxy.on('proxyRes', function(proxyRes: any) {
+              const location = proxyRes.headers?.location
+              console.log('[Vite Proxy] <-', proxyRes.statusCode, location ? `location=${location}` : '')
+            })
+            proxy.on('error', function(err: any, req: any) {
+              console.error('[Vite Proxy] error', req?.method, req?.url, err?.message || err)
+            })
+          }
         }
       }
     }
